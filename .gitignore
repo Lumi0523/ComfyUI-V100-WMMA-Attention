@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.dll
+!attn_wmma.dll
+*.so
+*.exp
+*.lib
+*.pdb
+*.obj
