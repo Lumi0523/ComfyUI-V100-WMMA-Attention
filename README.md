@@ -5,6 +5,17 @@
 在 MiniMax H3 的真实视频形状上，比 PyTorch mem-efficient SDPA **快 2.0–2.4 倍**（序列越长差距越大），数值误差 rel ≈ 1e-4。
 不依赖 Triton、不依赖 flash-attn、不依赖 CUTLASS，只需要 CUDA 12.x 的 nvcc。
 
+> [!IMPORTANT]
+> **必须配合 [ComfyUI-H3-V100-FP16-Fix](https://github.com/Lumi0523/ComfyUI-H3-V100-FP16-Fix) 一起使用。**
+>
+> 本插件只负责把注意力算快，**不处理 fp16 数值溢出**。在 V100 上跑 MiniMax-H3 时，
+> adaln 调制在 sigma≈1 的头几步会把个别层的幅值顶破 fp16 上限（65504）。
+> 一旦溢出成 inf 再传成 NaN，整段 latent 会被归零，出来的就是黑屏、花屏，
+> 或者从第 0 帧到最后一帧全是暗灰噪点的废片。
+>
+> 这跟注意力内核无关——换回原生 mem-efficient SDPA 也一样会坏。
+> 两个插件是配套的：**这个负责快，FP16-Fix 负责不出废片。**
+
 ---
 
 ## 为什么要有这个东西
