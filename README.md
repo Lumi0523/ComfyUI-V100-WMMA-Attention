@@ -62,7 +62,7 @@ v2（warp 配对）只比 v1 快 1%，但寄存器少 8 个，默认仍用 v1。
 
 ```powershell
 cd ComfyUI\custom_nodes
-git clone <this repo> ComfyUI-V100-WMMA-Attention
+git clone https://github.com/Lumi0523/ComfyUI-V100-WMMA-Attention.git ComfyUI-V100-WMMA-Attention
 cd ComfyUI-V100-WMMA-Attention
 pwsh -File build.ps1
 ```
